@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <RootNamespace>skidwtf-external</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- IMGUI base path -->
+  <PropertyGroup>
+    <ImGuiBase>$(ProjectDir)..\ImGui-LianFlow\ImGui LianFlow</ImGuiBase>
+    <ImGuiExample>$(ImGuiBase)\examples\example_win32_directx11</ImGuiExample>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)Release\</OutDir>
+    <IntDir>$(ProjectDir)Release\int\</IntDir>
+    <IncludePath>$(ImGuiBase)\freetype\include;$(ImGuiBase)\SDK\Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ImGuiBase)\freetype\win64;$(ImGuiBase)\SDK\Lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)Debug\</OutDir>
+    <IntDir>$(ProjectDir)Debug\int\</IntDir>
+    <IncludePath>$(ImGuiBase)\freetype\include;$(ImGuiBase)\SDK\Include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ImGuiBase)\freetype\win64;$(ImGuiBase)\SDK\Lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ImGuiBase);$(ImGuiBase)\backends;$(ImGuiExample);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>freetype.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;D3DX11.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ImGuiBase);$(ImGuiBase)\backends;$(ImGuiExample);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>freetype.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;D3DX11.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Source files from ImGui-LianFlow -->
+  <ItemGroup>
+    <ClCompile Include="$(ImGuiBase)\imgui.cpp" />
+    <ClCompile Include="$(ImGuiBase)\imgui_draw.cpp" />
+    <ClCompile Include="$(ImGuiBase)\imgui_tables.cpp" />
+    <ClCompile Include="$(ImGuiBase)\imgui_widgets.cpp" />
+    <ClCompile Include="$(ImGuiBase)\imgui_freetype.cpp" />
+    <ClCompile Include="$(ImGuiBase)\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="$(ImGuiBase)\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="$(ImGuiExample)\custom_widgets.cpp" />
+    <!-- Our sources -->
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\winmain_stub.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\loader.h" />
+    <ClInclude Include="src\console_anim.h" />
+    <ClInclude Include="src\menu.h" />
+    <ClInclude Include="src\overlay.h" />
+    <ClInclude Include="src\cheat\memory.h" />
+    <ClInclude Include="src\cheat\offsets.h" />
+    <ClInclude Include="src\cheat\entities.h" />
+    <ClInclude Include="src\cheat\silentaim.h" />
+    <ClInclude Include="src\cheat\esp.h" />
+    <ClInclude Include="src\cheat\cheat_state.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
